@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syam Kumar – A Life Above Limits</title>
+  <meta name="description"
+    content="From 16 surgeries to setting a world record — support Syam Kumar in becoming the first person without a leg to skydive from 45,000 feet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Covered+By+Your+Grace&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ========================== LOADING SCREEN ========================== -->
+  <div id="loader" class="loader-overlay" role="status" aria-label="Loading">
+    <div class="loader-streaks" aria-hidden="true">
+      <span class="streak s1"></span><span class="streak s2"></span>
+      <span class="streak s3"></span><span class="streak s4"></span>
+      <span class="streak s5"></span><span class="streak s6"></span>
+    </div>
+    <!-- Loading video instead of SVG character -->
+    <div class="loader-character" id="loaderChar">
+      <video class="loader-video" src="Untitled file.mp4" autoplay muted loop playsinline preload="auto"
+        aria-hidden="true"></video>
+      <div class="char-shadow"></div>
+    </div>
+    <div class="loader-text-wrap">
+      <p class="loader-text">Gliding Through the Sky<span
+          class="loader-dots"><span>.</span><span>.</span><span>.</span></span></p>
+    </div>
+  </div>
+
+  <!-- ========================== NAVIGATION ========================== -->
+  <header id="navbar">
+    <nav class="nav-inner">
+      <a href="#home" class="nav-logo">Syam</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#news">News</a></li>
+      </ul>
+      <a href="fund.html" class="btn-fund nav-cta">Fund my dream</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="nav-mobile" id="navMobile">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="fund.html" class="btn-fund">Fund my dream</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ========================== HERO SECTION ========================== -->
+  <section id="home" class="hero">
+    <!-- Yellow orb decorations -->
+    <div class="hero-orb hero-orb-left"></div>
+    <div class="hero-orb hero-orb-right"></div>
+
+    <!-- Progress pill -->
+    <div class="progress-pill">
+      <div class="pill-bar">
+        <div class="pill-fill" id="heroPillFill" style="width:1.7%"></div>
+      </div>
+      <span class="pill-text">₹8,500 of ₹50,00,000 raised</span>
+    </div>
+
+    <!-- Hero background VIDEO -->
+    <div class="hero-image-wrap">
+      <video class="hero-video" src="web file 1 .mp4" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+
+    <!-- Text overlay -->
+    <div class="hero-content">
+      <p class="hero-greeting">Hi, I'm</p>
+      <h1 class="hero-name">Syam Kumar</h1>
+      <p class="hero-desc">
+        From 16 surgeries to setting a world record — support Syam Kumar in
+        becoming the first person without a leg to skydive from 45,000
+        feet and fly as a wingsuit pilot.
+      </p>
+      <a href="fund.html" class="btn-fund hero-btn">Fund my dream</a>
+    </div>
+
+    <!-- Handwritten "A Life Above Limits" -->
+    <div class="hero-handwritten" aria-hidden="true">A Life Above Limits</div>
+  </section>
+
+  <!-- ========================== WITNESS SECTION ========================== -->
+  <section id="about" class="witness-section">
+    <!-- Left: stats + buttons -->
+    <div class="witness-left">
+      <div class="witness-stats">
+        <p><span class="stat-num yellow">16</span> Surgeries</p>
+        <p><span class="stat-num yellow">100+</span> Solo Skydiving</p>
+        <p><span class="stat-num yellow">42000ft</span> Wingsuit Flying</p>
+        <p>Tom Cruise Cliff Jump</p>
+      </div>
+      <div class="witness-btns">
+        <a href="fund.html" class="btn-fund">Fund my dream</a>
+        <a href="#journey" class="btn-outline-dark">View all records</a>
+      </div>
+    </div>
+
+    <!-- Center: Kerala map shape + Syam's photo -->
+    <div class="witness-center">
+      <!-- Accurate Kerala state silhouette SVG -->
+      <svg class="kerala-svg" viewBox="0 0 220 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path fill="#FFD313" d="
+          M148,4 L155,6 L160,10 L157,16 L162,20 L158,26 L163,30 L165,36
+          L160,42 L166,48 L162,55 L168,60 L165,67 L170,73 L167,80
+          L172,86 L168,93 L174,99 L171,107 L176,113 L173,120
+          L178,127 L175,135 L180,141 L176,149 L181,155 L178,163
+          L183,170 L178,178 L184,185 L179,193 L185,200 L180,208
+          L186,215 L181,223 L187,230 L182,238 L188,245 L183,252
+          L188,260 L184,267 L189,274 L184,282 L190,289 L185,296
+          L190,303 L185,311 L191,318 L186,325 L191,332 L186,340
+          L191,347 L186,354 L192,361 L186,368 L192,375 L186,382
+          L191,389 L186,396 L192,403 L186,410 L191,416 L186,422
+          L191,428 L186,434 L190,440 L185,445 L188,450 L183,455
+          L187,460 L182,465 L185,470 L180,474 L183,478 L178,482
+          L180,486 L175,489 L178,493 L173,496 L175,500 L170,503
+          L165,505 L160,507 L155,508 L150,509 L145,510 L140,509
+          L135,508 L130,506 L125,504 L128,500 L123,497 L126,493
+          L121,490 L124,486 L119,483 L122,479 L117,476 L120,472
+          L115,469 L118,465 L113,462 L116,458 L111,455 L113,450
+          L108,447 L122,445 L128,443 L130,438 L125,435 L120,432
+          L115,430 L110,427 L105,424 L100,421 L95,418 L92,414
+          L88,410 L85,406 L82,402 L80,398 L78,393 L76,389
+          L74,384 L72,379 L71,374 L70,369 L69,364 L68,359
+          L67,354 L67,348 L67,342 L68,336 L69,330 L71,324
+          L72,318 L74,312 L77,306 L80,300 L83,295 L87,289
+          L91,284 L95,279 L99,274 L104,269 L108,265 L113,260
+          L117,256 L121,251 L124,247 L128,242 L131,238 L134,233
+          L136,229 L138,224 L140,220 L141,215 L142,211 L143,206
+          L143,201 L143,196 L142,191 L140,186 L138,181 L136,177
+          L134,172 L131,168 L128,163 L125,159 L122,154 L120,150
+          L117,145 L114,141 L112,136 L110,131 L108,126 L107,121
+          L105,116 L104,111 L103,106 L102,100 L101,95 L100,90
+          L99,84 L99,78 L98,72 L99,66 L100,60 L102,54
+          L104,48 L107,42 L110,36 L113,31 L117,26 L121,21
+          L125,17 L130,13 L135,9 L140,6 L145,4 L148,4 Z
+        " />
+      </svg>
+
+      <!-- Syam's actual photo (transparent background PNG) -->
+      <img class="witness-photo" src="https://framerusercontent.com/images/wQsWTDxmQkztYSuYxvoHp0IgiE.png"
+        alt="Syam Kumar" loading="lazy"
+        onerror="this.onerror=null;this.src='https://framerusercontent.com/images/qlR0mWKRdNCLxSyCCyLEMIPEA.jpg'" />
+    </div>
+
+    <!-- Right: heading -->
+    <div class="witness-right">
+      <h2 class="witness-title">
+        Witness The Journey:<br />From Biological Mutiny<br />to Sky Mastery
+      </h2>
+    </div>
+  </section>
+
+  <!-- ========================== VIDEO SECTION ========================== -->
+  <section id="journey" class="video-section">
+    <p class="video-caption">
+      These testimonials showcase Syam's incredible journey from medical trauma to sky mastery.<br />
+      Each video tells a part of the story that proves human potential has no ceiling.
+    </p>
+    <div class="video-grid">
+      <div class="video-card" tabindex="0" aria-label="Play video">
+        <div class="video-thumb">
+          <div class="play-btn">&#9654;</div>
+        </div>
+        <p class="video-label">The Medical Journey: From Hospital Bed to Sky</p>
+      </div>
+      <div class="video-card" tabindex="0" aria-label="Play video">
+        <div class="video-thumb">
+          <div class="play-btn">&#9654;</div>
+        </div>
+        <p class="video-label">The Medical Journey: From Hospital Bed to Sky</p>
+      </div>
+      <div class="video-card" tabindex="0" aria-label="Play video">
+        <div class="video-thumb">
+          <div class="play-btn">&#9654;</div>
+        </div>
+        <p class="video-label">The Medical Journey: From Hospital Bed to Sky</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== FEATURED VIDEO ========================== -->
+  <section class="featured-video-section">
+    <div class="featured-video-wrap">
+      <video id="featuredVid" class="featured-video-player" src="web file 2.mp4" muted loop playsinline
+        preload="metadata"></video>
+      <div class="featured-play-wrap" id="featuredPlayBtn">
+        <div class="featured-play-btn">&#9654;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== PROJECTS SECTION ========================== -->
+  <section id="mission-intro" class="projects-section">
+    <h2 class="projects-heading">What I've been working on!</h2>
+    <div class="project-card">
+      <!-- Real skydiving VIDEO -->
+      <div class="project-img-wrap">
+        <video class="project-video" src="web 3 .mp4" autoplay muted loop playsinline preload="auto"></video>
+      </div>
+      <div class="project-info">
+        <h3 class="project-name">Skillhac</h3>
+        <p class="project-tagline">A social media for film lovers and filmmakers.</p>
+        <p class="project-desc">A dream to create a space where film lovers and filmmakers connect, share ideas, and
+          celebrate the art of cinema.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== TIMELINE CARDS ========================== -->
+  <section class="timeline-section">
+    <!-- Large card – Age 0 -->
+    <div class="tcard tcard-large">
+      <div class="tcard-bg"
+        style="background-image: url('https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=1600&q=80')"></div>
+      <div class="tcard-overlay"></div>
+      <div class="tcard-body">
+        <h3 class="tcard-title">Age 0: Biological Mutiny - The Body That Fought Its Design</h3>
+        <p class="tcard-text">Kulathummal Village, Kerala. 2001. Normal delivery for 47 seconds. Then silence fell
+          across the delivery room. Right leg twisted, fused toward buttocks. Blue spinal mark stained his spine like
+          spilled ink. Spina bifida lipomeningocele. Three kidneys. Neurogenic bladder. Survival odds: 23%. This wasn't
+          birth - this was biological mutiny. The war between Syam and his own body had begun.</p>
+      </div>
+    </div>
+
+    <!-- Three smaller cards -->
+    <div class="tcard-row">
+      <div class="tcard tcard-sm tcard-green">
+        <div class="tcard-bg"
+          style="background-image: url('https://images.unsplash.com/photo-1526676037777-05a232554f77?w=600&q=80')">
+        </div>
+        <div class="tcard-overlay"></div>
+        <div class="tcard-body">
+          <h3 class="tcard-title">Age 8: The Choice - Operation Room #7</h3>
+          <p class="tcard-text">An infection climbed Syam's leg at age eight. Doctors gave a choice: lose the leg or
+            lose his life. He chose to live.</p>
+        </div>
+      </div>
+      <div class="tcard tcard-sm tcard-teal">
+        <div class="tcard-bg"
+          style="background-image: url('https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=600&q=80')">
+        </div>
+        <div class="tcard-overlay"></div>
+        <div class="tcard-body">
+          <h3 class="tcard-title">Age 22: Gravity Defied - 13,000ft World Record</h3>
+          <p class="tcard-text">Doctors said rest. Society said stay safe. Syam jumped from 13,000 ft without a
+            prosthetic—and made the sky his proving ground.</p>
+        </div>
+      </div>
+      <div class="tcard tcard-sm tcard-navy">
+        <div class="tcard-bg"
+          style="background-image: url('https://images.unsplash.com/photo-1436262513933-a0b06755c784?w=600&q=80')">
+        </div>
+        <div class="tcard-overlay"></div>
+        <div class="tcard-body">
+          <h3 class="tcard-title">Age 25: Sky Beyond Limits - 43,000ft Mission</h3>
+          <p class="tcard-text">₹3.6 crore mission. A custom adaptive wingsuit and flight prosthetic. Three world
+            records from 43,000+ feet. The sky was never the limit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== GALLERY ========================== -->
+  <section id="gallery" class="gallery-section">
+    <div class="gallery-top">
+      <img src="https://images.unsplash.com/photo-1468818438311-4bab781ab9b8?w=1800&q=80" alt="Syam Kumar with plane"
+        class="gallery-main" loading="lazy" />
+    </div>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1597764690523-9bda4ee43895?w=800&q=80" alt="Syam in colorful shirt"
+        class="gallery-item" loading="lazy" />
+      <img src="https://images.unsplash.com/photo-1547481887-a26e2cacb5ca?w=800&q=80" alt="Syam on stage"
+        class="gallery-item" loading="lazy" />
+      <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=600&q=80" alt="Syam on bike"
+        class="gallery-item" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- ========================== MISSION SECTION ========================== -->
+  <section id="mission" class="mission-section">
+    <!-- Phase 1 -->
+    <div class="phase-wrap phase-1">
+      <div class="phase-number-bg" aria-hidden="true">1</div>
+      <div class="phase-content">
+        <p class="phase-label">Healing, Rebuilding &amp; Human Dignity</p>
+        <h2 class="phase-title yellow">Mission 1: High-Performance Mobility (sky blade)</h2>
+        <p class="phase-body">
+          This mission involves developing a next generation adaptive leg system engineered for extreme vertical and
+          lateral performance. • Proof of Concept: A planned high risk cinematic motocross jump inspired by iconic
+          practical stunts, serving as a demonstration for a Netflix documentary.
+        </p>
+      </div>
+      <div class="phase-img-wrap">
+        <img src="https://images.unsplash.com/photo-1601024445121-e294b4116d4a?w=1200&q=80"
+          alt="Syam skydiving – Mission 1" class="phase-img" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- Huge MISSION marquee text -->
+    <div class="mission-banner" aria-hidden="true">MISSION</div>
+
+    <!-- Phase 2 -->
+    <div class="phase-wrap phase-2">
+      <div class="phase-number-bg" aria-hidden="true">2</div>
+      <div class="phase-content phase-content-center">
+        <h2 class="phase-title yellow">Mission 2: Spinal Protection &amp; Survival • Exoskeleton Development:</h2>
+        <p class="phase-body phase-body-center">
+          Engineering a proprietary protective suit architecture to mitigate the risk of severe spinal injury and
+          paralysis during skydiving and extreme sports. • Stratospheric Aspirancy: Preparation for a 41,000 foot
+          wingsuit world record jump. This requires specialized life-support systems to survive hypoxia and temperatures
+          as low as −90°C.
+        </p>
+      </div>
+      <div class="phase-img-wrap">
+        <img src="https://images.unsplash.com/photo-1532452119098-a3650b3c46d3?w=1200&q=80"
+          alt="Syam with prosthetic – Mission 2" class="phase-img" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== FUND CTA ========================== -->
+  <section id="fund" class="fund-section">
+    <div class="fund-inner">
+      <h2 class="fund-title">Support Syam's<br />Mission</h2>
+      <p class="fund-desc">
+        Every contribution brings Syam one step closer to the sky. Join thousands of believers and help make history.
+      </p>
+      <div class="fund-progress-wrap">
+        <div class="fund-bar">
+          <div class="fund-fill" style="width:1.7%"></div>
+        </div>
+        <div class="fund-labels">
+          <span>₹8,500 raised</span>
+          <span>Goal: ₹50,00,000</span>
+        </div>
+      </div>
+      <a href="fund.html" class="btn-fund fund-btn">Fund my dream</a>
+    </div>
+  </section>
+
+  <!-- ========================== NEWS ========================== -->
+  <section id="news" class="news-section">
+    <h2 class="news-title">News, Stories, Updates, and Highlights From My Ongoing Journey</h2>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-thumb"></div>
+        <p class="news-tag">Headline</p>
+        <p class="news-body">Please add your content here</p>
+      </div>
+      <div class="news-card">
+        <div class="news-thumb"></div>
+        <p class="news-tag">Headline</p>
+        <p class="news-body">Please add your content here</p>
+      </div>
+      <div class="news-card">
+        <div class="news-thumb"></div>
+        <p class="news-tag">Headline</p>
+        <p class="news-body">Please add your content here</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== FOOTER ========================== -->
+  <footer class="site-footer">
+    <div class="footer-left">
+      <span class="footer-logo">Syam</span>
+    </div>
+    <div class="footer-center">
+      <p class="footer-copy">© 2025 Syam Kumar. All rights reserved.</p>
+      <p class="footer-sub">Made with ❤️ for a life above limits.</p>
+    </div>
+    <div class="footer-right">
+      <p class="footer-contact">skillhac@gmail.com</p>
+      <p class="footer-contact">+91 79074 24988</p>
+    </div>
+  </footer>
+
+  <!-- Video modal -->
+  <div class="video-modal" id="videoModal">
+    <div class="video-modal-inner">
+      <button class="modal-close" id="modalClose">✕</button>
+      <p class="modal-placeholder">🎬 Video coming soon</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
