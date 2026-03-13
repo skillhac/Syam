@@ -122,18 +122,97 @@ if (heroBg) {
   }, { passive: true });
 }
 
-/* --- Fund / progress bar animated fill --- */
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    document.querySelectorAll('.pill-fill, .fund-fill').forEach(bar => {
-      const target = bar.style.width;
-      bar.style.width = '0%';
-      requestAnimationFrame(() => {
-        setTimeout(() => { bar.style.width = target; }, 120);
-      });
-    });
-  }, 2600);
-});
+/* --- Live Milaap fundraiser amount fetch --- */
+(async function fetchMilaapLive() {
+  const MILAAP_URL = 'https://milaap.org/fundraisers/support-syam-kumar-s-s';
+  const GOAL = 5000000; // ₹50,00,000
+  const CACHE_KEY = 'milaap_raised';
+  const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+
+  /* ---- UI updater ---- */
+  function fmt(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+
+  function applyAmounts(raised) {
+    const pct = Math.min((raised / GOAL) * 100, 100).toFixed(2);
+
+    // Hero pill
+    const pillText = document.querySelector('.pill-text');
+    const pillFill = document.querySelector('.pill-fill');
+    if (pillText) pillText.textContent = `${fmt(raised)} of ${fmt(GOAL)} raised`;
+    if (pillFill) {
+      pillFill.style.transition = 'width 1.6s cubic-bezier(0.22,1,0.36,1)';
+      pillFill.style.width = pct + '%';
+    }
+    // Fund section bar + labels
+    const fundFill = document.querySelector('.fund-fill');
+    const fundLabels = document.querySelectorAll('.fund-labels span');
+    if (fundFill) {
+      fundFill.style.transition = 'width 1.6s cubic-bezier(0.22,1,0.36,1)';
+      fundFill.style.width = pct + '%';
+    }
+    if (fundLabels[0]) fundLabels[0].textContent = `${fmt(raised)} raised`;
+    if (fundLabels[1]) fundLabels[1].textContent = `Goal: ${fmt(GOAL)}`;
+    console.log(`[Milaap Live] ${fmt(raised)} raised (${pct}%)`);
+  }
+
+  /* ---- Parse amount from Milaap SSR HTML ---- */
+  function parseHtml(html) {
+    // Primary: donorCostBreakupData.fund_raised = "₹8,600" or "Rs.8,600"
+    const m1 = html.match(/"fund_raised"\s*:\s*"[₹Rs.\s]*([\d,]+)"/i);
+    if (m1) return parseInt(m1[1].replace(/,/g, ''), 10);
+
+    // Secondary: total_amount_raised numeric field
+    const m2 = html.match(/"total_amount_raised"\s*:\s*(\d+)/i);
+    if (m2) return parseInt(m2[1], 10);
+
+    // Tertiary: "amount_raised": 8500
+    const m3 = html.match(/"amount_raised"\s*:\s*(\d+)/i);
+    if (m3) return parseInt(m3[1], 10);
+
+    // Fallback: first "Rs.X,XXX" pattern
+    const m4 = html.match(/Rs\.\s*([\d,]+)/i);
+    if (m4) return parseInt(m4[1].replace(/,/g, ''), 10);
+
+    return null;
+  }
+
+  /* ---- Use cache if fresh ---- */
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cached && Date.now() - cached.ts < CACHE_TTL) {
+      applyAmounts(cached.amount);
+      return;
+    }
+  } catch (_) { }
+
+  /* ---- Try two CORS proxies ---- */
+  const proxies = [
+    'https://api.allorigins.win/raw?url=',
+    'https://corsproxy.io/?',
+  ];
+
+  for (const proxy of proxies) {
+    try {
+      const res = await fetch(proxy + encodeURIComponent(MILAAP_URL), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const html = await res.text();
+      const raised = parseHtml(html);
+
+      if (raised && raised > 0) {
+        applyAmounts(raised);
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ amount: raised, ts: Date.now() }));
+        return; // success — stop trying proxies
+      }
+      throw new Error('amount not parsed from HTML');
+    } catch (err) {
+      console.warn(`[Milaap] proxy ${proxy} failed:`, err.message);
+    }
+  }
+
+  // All proxies failed → use hardcoded fallback
+  console.warn('[Milaap] all proxies failed, using hardcoded fallback');
+  applyAmounts(8500);
+})();
 
 /* --- Active nav link highlight on scroll --- */
 const sections = document.querySelectorAll('section[id], footer[id]');
