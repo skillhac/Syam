@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fund Syam's Dream – Support the World Record Mission</title>
+    <meta name="description"
+        content="Support Syam Kumar's mission to become the first person without a leg to skydive from 45,000 feet. Every rupee matters." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --yellow: #FFD313;
+            --yellow-dark: #e6bb00;
+            --black: #000000;
+            --dark: #0d0d0d;
+            --white: #ffffff;
+            --card-bg: #161616;
+            --border: rgba(255, 255, 255, 0.08);
+            --radius: 20px;
+            --font-head: 'Bricolage Grotesque', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--dark);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- TOP NAV --- */
+        .top-nav {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            width: calc(100% - 32px);
+            max-width: 920px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 15, 15, 0.92);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 9999px;
+            padding: 0.5rem 1.2rem;
+        }
+
+        .top-nav-logo {
+            font-family: var(--font-head);
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--yellow);
+        }
+
+        .top-nav-back {
+            font-family: var(--font-head);
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .top-nav-back:hover {
+            color: var(--yellow);
+        }
+
+        /* --- HERO BG decorative blobs --- */
+        .hero-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 211, 19, 0.06);
+            top: -150px;
+            right: -100px;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 211, 19, 0.04);
+            bottom: 0;
+            left: -100px;
+        }
+
+        /* --- MAIN LAYOUT --- */
+        main {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 60px;
+        }
+
+        .fund-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 3rem 2.5rem;
+            max-width: 540px;
+            width: 100%;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+            animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Badge */
+        .fund-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 211, 19, 0.12);
+            border: 1px solid rgba(255, 211, 19, 0.3);
+            border-radius: 9999px;
+            padding: 0.3rem 0.85rem;
+            font-size: 0.78rem;
+            font-family: var(--font-head);
+            font-weight: 600;
+            color: var(--yellow);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 1.4rem;
+        }
+
+        .fund-badge::before {
+            content: '🎯';
+            font-size: 1em;
+        }
+
+        .fund-heading {
+            font-family: var(--font-head);
+            font-size: clamp(1.8rem, 5vw, 2.6rem);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.6rem;
+        }
+
+        .fund-heading span {
+            color: var(--yellow);
+        }
+
+        .fund-subtext {
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.65;
+            margin-bottom: 2rem;
+        }
+
+        /* Progress block */
+        .progress-block {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.2rem 1.4rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-numbers {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.7rem;
+        }
+
+        .raised-amount {
+            font-family: var(--font-head);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--yellow);
+            letter-spacing: -0.02em;
+        }
+
+        .goal-amount {
+            font-family: var(--font-head);
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.45);
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-bottom: 0.55rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--yellow), #ffeb4d);
+            border-radius: 9999px;
+            width: 0%;
+            transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.38);
+            font-family: var(--font-head);
+        }
+
+        /* Amount input */
+        .input-label {
+            display: block;
+            font-family: var(--font-head);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.55);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.5rem;
+        }
+
+        .preset-amounts {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .preset-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-family: var(--font-head);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.45rem 1rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover,
+        .preset-btn.active {
+            background: rgba(255, 211, 19, 0.18);
+            border-color: rgba(255, 211, 19, 0.5);
+            color: var(--yellow);
+        }
+
+        .amount-input-row {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 1.3rem;
+            transition: border-color 0.2s;
+        }
+
+        .amount-input-row:focus-within {
+            border-color: rgba(255, 211, 19, 0.55);
+        }
+
+        .currency-symbol {
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--yellow);
+            padding: 0 0.8rem 0 1rem;
+            flex-shrink: 0;
+        }
+
+        #amountInput {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            padding: 0.8rem 0.5rem 0.8rem 0;
+            width: 100%;
+        }
+
+        #amountInput::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+            font-weight: 500;
+        }
+
+        #donateCta {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--yellow);
+            color: var(--black);
+            font-family: var(--font-head);
+            font-weight: 800;
+            font-size: 1.05rem;
+            padding: 1rem 2rem;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 6px 28px rgba(255, 211, 19, 0.3);
+        }
+
+        #donateCta:hover {
+            background: var(--yellow-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 36px rgba(255, 211, 19, 0.5);
+        }
+
+        #donateCta:active {
+            transform: scale(0.98);
+        }
+
+        #donateCta .arrow {
+            font-size: 1.15em;
+            transition: transform 0.2s;
+        }
+
+        #donateCta:hover .arrow {
+            transform: translateX(3px);
+        }
+
+        .fund-error {
+            color: #ff6b6b;
+            font-size: 0.82rem;
+            font-family: var(--font-head);
+            margin-top: 0.5rem;
+            min-height: 1rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .fund-error.show {
+            opacity: 1;
+        }
+
+        .fund-note {
+            margin-top: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .fund-note::before {
+            content: '🔒';
+            flex-shrink: 0;
+        }
+
+        /* Milaap credits */
+        .powered-by {
+            text-align: center;
+            margin-top: 1.6rem;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        .powered-by a {
+            color: rgba(255, 211, 19, 0.55);
+            transition: color 0.2s;
+        }
+
+        .powered-by a:hover {
+            color: var(--yellow);
+        }
+
+        /* --- TRUST BADGES --- */
+        .trust-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.4);
+            font-family: var(--font-head);
+        }
+
+        @media (max-width: 520px) {
+            .fund-card {
+                padding: 2rem 1.4rem;
+            }
+
+            .raised-amount {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Decorative blobs -->
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+
+    <!-- Top nav -->
+    <nav class="top-nav">
+        <a href="index.html" class="top-nav-logo">Syam</a>
+        <a href="index.html" class="top-nav-back">← Back to site</a>
+    </nav>
+
+    <main>
+        <div class="fund-card">
+
+            <div class="fund-badge">Mission Fundraiser</div>
+
+            <h1 class="fund-heading">
+                Help Syam <span>Reach<br />The Sky</span>
+            </h1>
+            <p class="fund-subtext">
+                Syam Kumar is set to become the first person without a leg to skydive from 45,000 feet.
+                Your support makes this world record mission possible.
+            </p>
+
+            <!-- Live Milaap progress -->
+            <div class="progress-block">
+                <div class="progress-numbers">
+                    <span class="raised-amount">₹8,500</span>
+                    <span class="goal-amount">of ₹50,00,000 goal</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="fundFill" style="width:0%"></div>
+                </div>
+                <div class="progress-meta">
+                    <span>9 supporters</span>
+                    <span>1.7% funded</span>
+                </div>
+            </div>
+
+            <!-- Preset amounts -->
+            <label class="input-label">Choose or enter an amount</label>
+            <div class="preset-amounts">
+                <button class="preset-btn" data-amount="100">₹100</button>
+                <button class="preset-btn" data-amount="500">₹500</button>
+                <button class="preset-btn" data-amount="1000">₹1,000</button>
+                <button class="preset-btn" data-amount="5000">₹5,000</button>
+                <button class="preset-btn" data-amount="10000">₹10,000</button>
+            </div>
+
+            <!-- Custom amount input -->
+            <div class="amount-input-row">
+                <span class="currency-symbol">₹</span>
+                <input id="amountInput" type="number" min="1" step="1" placeholder="Enter amount" inputmode="numeric"
+                    autocomplete="off" />
+            </div>
+
+            <button id="donateCta">
+                Donate to Syam's Dream <span class="arrow">→</span>
+            </button>
+
+            <p class="fund-error" id="fundError">Please enter a valid amount (minimum ₹1)</p>
+
+            <p class="fund-note">
+                You will be securely redirected to Milaap to complete your donation. Your details are safe.
+            </p>
+
+            <div class="powered-by">
+                Payments powered by <a href="https://milaap.org" target="_blank" rel="noopener">Milaap.org</a>
+            </div>
+
+            <!-- Trust badges -->
+            <div class="trust-row">
+                <div class="trust-item">🔒 SSL Secure</div>
+                <div class="trust-item">🇮🇳 INR Only</div>
+                <div class="trust-item">✅ Tax Benefits</div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        /* === Live Milaap fetch === */
+        (async function fetchMilaapLive() {
+            const MILAAP_URL = 'https://milaap.org/fundraisers/support-syam-kumar-s-s';
+            const GOAL = 5000000;
+            const CACHE_KEY = 'milaap_raised';
+            const CACHE_TTL = 10 * 60 * 1000;
+
+            function fmt(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+
+            function applyAmounts(raised) {
+                const pct = Math.min((raised / GOAL) * 100, 100).toFixed(2);
+                const raisedEl = document.querySelector('.raised-amount');
+                const fill = document.getElementById('fundFill');
+                const metaEls = document.querySelectorAll('.progress-meta span');
+                if (raisedEl) raisedEl.textContent = fmt(raised);
+                if (fill) { fill.style.transition = 'width 1.4s cubic-bezier(0.22,1,0.36,1)'; fill.style.width = pct + '%'; }
+                if (metaEls[1]) metaEls[1].textContent = pct + '% funded';
+            }
+
+            function parseHtml(html) {
+                const m1 = html.match(/"fund_raised"\s*:\s*"[₹Rs.\s]*([\d,]+)"/i);
+                if (m1) return parseInt(m1[1].replace(/,/g, ''), 10);
+                const m2 = html.match(/"total_amount_raised"\s*:\s*(\d+)/i);
+                if (m2) return parseInt(m2[1], 10);
+                const m3 = html.match(/"amount_raised"\s*:\s*(\d+)/i);
+                if (m3) return parseInt(m3[1], 10);
+                const m4 = html.match(/Rs\.\s*([\d,]+)/i);
+                if (m4) return parseInt(m4[1].replace(/,/g, ''), 10);
+                return null;
+            }
+
+            /* Use shared cache (same key as index.html) */
+            try {
+                const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+                if (cached && Date.now() - cached.ts < CACHE_TTL) { applyAmounts(cached.amount); return; }
+            } catch (_) { }
+
+            /* Try two CORS proxies */
+            const proxies = ['https://api.allorigins.win/raw?url=', 'https://corsproxy.io/?'];
+            for (const proxy of proxies) {
+                try {
+                    const res = await fetch(proxy + encodeURIComponent(MILAAP_URL), { cache: 'no-store' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const html = await res.text();
+                    const raised = parseHtml(html);
+                    if (raised && raised > 0) {
+                        applyAmounts(raised);
+                        localStorage.setItem(CACHE_KEY, JSON.stringify({ amount: raised, ts: Date.now() }));
+                        return;
+                    }
+                    throw new Error('not parsed');
+                } catch (err) { console.warn('[Milaap fund.html] proxy failed:', err.message); }
+            }
+            applyAmounts(8500); // fallback
+        })();
+
+        /* Preset buttons */
+        const presets = document.querySelectorAll('.preset-btn');
+        const input = document.getElementById('amountInput');
+
+        presets.forEach(btn => {
+            btn.addEventListener('click', () => {
+                presets.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                input.value = btn.dataset.amount;
+                input.focus();
+                document.getElementById('fundError').classList.remove('show');
+            });
+        });
+
+        /* Clear active preset if user types custom amount */
+        input.addEventListener('input', () => {
+            presets.forEach(b => b.classList.remove('active'));
+            document.getElementById('fundError').classList.remove('show');
+        });
+
+        /* Donate button – redirect to Milaap with amount pre-filled */
+        document.getElementById('donateCta').addEventListener('click', () => {
+            const raw = input.value.trim();
+            const amount = parseInt(raw, 10);
+            const errorEl = document.getElementById('fundError');
+
+            if (!raw || isNaN(amount) || amount < 1) {
+                errorEl.classList.add('show');
+                input.focus();
+                return;
+            }
+
+            errorEl.classList.remove('show');
+
+            /* Build Milaap URL with amount parameter */
+            const milaapBase = 'https://milaap.org/fundraisers/support-syam-kumar-s-s';
+            const url = `${milaapBase}?utm_source=syamkumar-site&amount=${amount}`;
+
+            /* Visual feedback then redirect */
+            const btn = document.getElementById('donateCta');
+            btn.textContent = 'Redirecting to Milaap… 🚀';
+            btn.style.opacity = '0.8';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                window.open(url, '_blank');
+                btn.innerHTML = 'Donate to Syam\'s Dream <span class="arrow">→</span>';
+                btn.style.opacity = '';
+                btn.disabled = false;
+            }, 900);
+        });
+
+        /* Allow Enter key on input */
+        input.addEventListener('keydown', e => {
+            if (e.key === 'Enter') document.getElementById('donateCta').click();
+        });
+    </script>
+</body>
+
+</html>
